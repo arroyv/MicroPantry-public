@@ -13,8 +13,10 @@ jobs:
         include:
           - name: xiao-c6-default
             fqbn: esp32:esp32:XIAO_ESP32C6
+            onewire: OneWireNg
           - name: xiao-c6-huge-app
             fqbn: esp32:esp32:XIAO_ESP32C6:PartitionScheme=huge_app
+            onewire: OneWireNg
           - name: xiao-s3
             fqbn: esp32:esp32:XIAO_ESP32S3
           - name: feather-s3-original
@@ -34,7 +36,9 @@ jobs:
           V=$(arduino-cli core search esp32:esp32 --all | awk '$1=="esp32:esp32"{print $2}' | grep -E '^3\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
           echo "Using esp32 core $V"
           arduino-cli core install "esp32:esp32@$V"
-          arduino-cli lib install RTClib ArduinoJson "HX711 Arduino Library" OneWire DallasTemperature "Adafruit MAX1704X" "Adafruit LC709203F" PubSubClient "Azure SDK for C"
+          arduino-cli lib install RTClib ArduinoJson "HX711 Arduino Library" "Adafruit MAX1704X" "Adafruit LC709203F" PubSubClient "Azure SDK for C"
+          # OneWire does not compile for the C6; OneWireNg provides the same OneWire.h
+          arduino-cli lib install --no-deps DallasTemperature ${{ matrix.onewire || 'OneWire' }}
           arduino-cli core list
           arduino-cli lib list
       - name: Compile
