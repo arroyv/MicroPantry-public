@@ -19,6 +19,9 @@ Budget about 45 minutes the first time.
    ```
 3. Open **Tools → Board → Boards Manager**, search **esp32**, install **esp32 by Espressif
    Systems** (this takes a few minutes)
+   > **Use version 3.3.13, not 4.0.0.** Pick it from the version dropdown before clicking
+   > *Install*. The firmware does not compile on 4.0.0, which removed a file the Azure code
+   > needs (`mbedtls/sha256.h`).
 4. Select your board: **Tools → Board → esp32 → Adafruit Feather ESP32-S3 No PSRAM**
    (or the PSRAM variant matching your board — it's printed on the Feather)
 
