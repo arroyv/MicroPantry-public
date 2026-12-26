@@ -20,7 +20,7 @@ bool isCalibrating = false;
 bool apMode = false;
 bool serverStarted = false;
 
-const int AP_BUTTON_PIN = 0;  
+const int AP_BUTTON_PIN = PIN_BOOT_BUTTON;  
 bool apButtonState = HIGH;    
 
 OneWire oneWire(PIN_ONEWIRE); 

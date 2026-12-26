@@ -36,10 +36,21 @@ enum NetMode {
 };
 
 // ---------- HARDWARE CONFIGURATION ----------
+#if defined(CONFIG_IDF_TARGET_ESP32C6)
+// Seeed XIAO ESP32C6, bare-board test. GPIO 12/13 are USB on this chip.
+#define PIN_SD_CS 21
+#define PIN_ONEWIRE 2
+#define PIN_DOOR_1 1
+#define PIN_DOOR_2 17
+#define PIN_BOOT_BUTTON 9
+#else
+// Adafruit ESP32-S3 Feather
 #define PIN_SD_CS 10
 #define PIN_ONEWIRE 12
 #define PIN_DOOR_1 11
 #define PIN_DOOR_2 13
+#define PIN_BOOT_BUTTON 0
+#endif
 
 // Scales (Dout, Sck)
 #define SCALE_1_DOUT 5
