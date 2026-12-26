@@ -30,7 +30,10 @@ jobs:
           arduino-cli config init
           arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
           arduino-cli core update-index
-          arduino-cli core install esp32:esp32
+          # esp32 4.x removed mbedtls/sha256.h, which AzIoTSasToken.cpp includes
+          V=$(arduino-cli core search esp32:esp32 --all | awk '$1=="esp32:esp32"{print $2}' | grep -E '^3\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          echo "Using esp32 core $V"
+          arduino-cli core install "esp32:esp32@$V"
           arduino-cli lib install RTClib ArduinoJson "HX711 Arduino Library" OneWire DallasTemperature "Adafruit MAX1704X" "Adafruit LC709203F" PubSubClient "Azure SDK for C"
           arduino-cli core list
           arduino-cli lib list
